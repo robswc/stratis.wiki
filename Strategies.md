@@ -1,5 +1,16 @@
 # Creating a strategy with the CLI tool
 
+To create a new strategy, use the manage.py's `strategy create` command.
+
+### The manage.py tool
+
+The manage.py tool is a command line tool that allows you to create and manage strategies.  You can use it with python, like so:
+
+```bash
+python manage.py
+```
+
+
 ### Naming
 
 When creating a strategy with the CLI tool, the strategy name _must_ be in [pascal case](https://en.wikipedia.org/wiki/Camel_case).
@@ -8,8 +19,25 @@ This is because the strategy name is used to create the strategy class name, whi
 
 ```bash
 # create a new strategy
-python manage.py create strategy MyNewStrategy
+python manage.py strategy create MyNewStrategy
+```
 
+```bash
 # results in an error
-python manage.py create strategy my_new_strategy
+python manage.py strategy create my_new_strategy
+python manage.py strategy create My New Strategy 2
+```
+
+# Writing the strategy
+
+The strategy class is created in the `strategies` directory, and is named after the strategy name you provided.
+
+### Init and pre-compiled data series
+
+While the main focus of a strategy class is to utilize the `on_step` decorator to create functions that run on every "step" of the data, often you will need to create data series that are used in multiple places or within the `on_step` functions.  This is referred to as "pre-compiled" data series.  This is done to help reduce the amount of time it takes to run the strategy.
+
+Here is an example of a pre-compiled data series, with a simple SMA strategy:
+
+```python
+# TODO
 ```
