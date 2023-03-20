@@ -39,5 +39,14 @@ While the main focus of a strategy class is to utilize the `on_step` decorator t
 Here is an example of a pre-compiled data series, with a simple SMA strategy:
 
 ```python
-# TODO
+class SMACrossOver(Strategy):
+    sma_fast_length = Parameter(10)
+    sma_slow_length = Parameter(60)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        all_close = self.data.all('close')
+        self.sma_fast = ta.sma(all_close, int(self.sma_fast_length))
+        self.sma_slow = ta.sma(all_close, int(self.sma_slow_length))
+
 ```
