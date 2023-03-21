@@ -36,7 +36,7 @@ The strategy class is created in the `strategies` directory, and is named after 
 
 While the main focus of a strategy class is to utilize the `on_step` decorator to create functions that run on every "step" of the data, often you will need to create data series that are used in multiple places or within the `on_step` functions.  This is referred to as "pre-compiled" data series.  This is done to help reduce the amount of time it takes to run the strategy.
 
-Here is an example of a pre-compiled data series, with a simple SMA strategy:
+Here is an example of a pre-compiled data series, with a simple Moving Averages strategy:
 
 ```python
 class SMACrossOver(Strategy):
@@ -48,5 +48,5 @@ class SMACrossOver(Strategy):
         all_close = self.data.all('close')
         self.sma_fast = ta.sma(all_close, int(self.sma_fast_length))
         self.sma_slow = ta.sma(all_close, int(self.sma_slow_length))
-
+...
 ```
