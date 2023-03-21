@@ -50,3 +50,5 @@ class SMACrossOver(Strategy):
         self.sma_slow = ta.sma(all_close, int(self.sma_slow_length))
 ...
 ```
+
+Note, you can only pre-compile data within the `__init__()` method.  This is due to how python handles initializing classes.  
