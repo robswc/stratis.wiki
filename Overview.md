@@ -1,5 +1,3 @@
-# Overview
-
 Stratis is a python-based framework for developing and testing strategies, inspired by the simplicity of tradingview's [Pinescript](https://www.tradingview.com/pine-script-docs/en/v5/Introduction.html).  
 
 Users can create strategies, backtest them on data, and view the results in a UI.  Using the REST API, users can also incorporate Stratis into their own workflows.
